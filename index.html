@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Study Excel — Интерактивное обучение Excel</title>
+  <meta name="description" content="Study Excel — обучающее приложение с ИИ-учителем, уроками, практикой и тестами по функциям Excel. На русском и кыргызском языках." />
+  <meta name="theme-color" content="#22c55e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Study Excel" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app-container">
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="navbar-brand" onclick="navigate('home')">
+      <img src="logo.png" alt="EXG" class="brand-logo" />
+      <div class="brand-text">
+        <span class="brand-name">Study Excel</span>
+        <span class="brand-tagline" data-i18n="tagline">Excel &amp; ИИ Учитель</span>
+      </div>
+    </div>
+
+    <div class="navbar-nav">
+      <button class="nav-btn active" id="nav-home" onclick="navigate('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span data-i18n="nav_home">Главная</span>
+      </button>
+      <button class="nav-btn" id="nav-lessons" onclick="navigate('lessons')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+        <span data-i18n="nav_lessons">Уроки</span>
+      </button>
+      <button class="nav-btn" id="nav-practice" onclick="navigate('practice')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span data-i18n="nav_practice">Практика</span>
+      </button>
+      <button class="nav-btn" id="nav-tests" onclick="navigate('tests')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        <span data-i18n="nav_tests">Тесты</span>
+      </button>
+      <button class="nav-btn" id="nav-ai" onclick="navigate('ai')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        <span data-i18n="nav_ai">ИИ Учитель</span>
+      </button>
+    </div>
+
+    <div class="navbar-actions">
+      <div class="lang-switcher">
+        <button class="lang-btn active" id="lang-ru" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn" id="lang-ky" onclick="setLang('ky')">KY</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+
+    <!-- HOME PAGE -->
+    <div class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span data-i18n="hero_badge">ИИ-учитель онлайн</span>
+        </div>
+        <h1 class="hero-title">
+          <span data-i18n="hero_title1">Изучай Excel</span><br>
+          <span class="highlight" data-i18n="hero_title2">быстро и легко</span>
+        </h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">
+          Интерактивные уроки, практика с мгновенной проверкой, тесты и встроенный ИИ-учитель.
+          Всё на русском и кыргызском языках.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="navigate('lessons')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span data-i18n="btn_start">Начать обучение</span>
+          </button>
+          <button class="btn btn-secondary" onclick="navigate('ai')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            <span data-i18n="btn_ask_ai">Спросить ИИ</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-number">30+</div>
+          <div class="stat-label" data-i18n="stat_lessons">Уроков</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">50+</div>
+          <div class="stat-label" data-i18n="stat_exercises">Упражнений</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100+</div>
+          <div class="stat-label" data-i18n="stat_questions">Вопросов в тестах</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">2</div>
+          <div class="stat-label" data-i18n="stat_langs">Языка обучения</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="accent" data-i18n="sections_title">Разделы</span> <span data-i18n="sections_title2">курса</span></h2>
+          <p class="section-desc" data-i18n="sections_desc">Выберите тему и сразу начните учиться</p>
+        </div>
+        <div class="cards-grid">
+          <div class="card" onclick="navigate('lessons','basic')">
+            <div class="card-icon">🔢</div>
+            <span class="card-badge badge-beginner" data-i18n="level_beginner">Начальный</span>
+            <h3 class="card-title" data-i18n="topic_basic">Основные функции</h3>
+            <p class="card-desc" data-i18n="topic_basic_desc">SUM, AVERAGE, COUNT, MAX, MIN — самые нужные функции для работы с числами</p>
+            <div class="card-footer">
+              <span class="card-meta">📚 8 <span data-i18n="lessons_count">уроков</span></span>
+              <button class="btn btn-sm btn-secondary" data-i18n="btn_study">Учиться</button>
+            </div>
+          </div>
+          <div class="card" onclick="navigate('lessons','logic')">
+            <div class="card-icon">🔀</div>
+            <span class="card-badge badge-intermediate" data-i18n="level_intermediate">Средний</span>
+            <h3 class="card-title" data-i18n="topic_logic">Логические функции</h3>
+            <p class="card-desc" data-i18n="topic_logic_desc">IF, AND, OR, NOT, IFS — принимай решения с помощью формул</p>
+            <div class="card-footer">
+              <span class="card-meta">📚 7 <span data-i18n="lessons_count">уроков</span></span>
+              <button class="btn btn-sm btn-secondary" data-i18n="btn_study">Учиться</button>
+            </div>
+          </div>
+          <div class="card" onclick="navigate('lessons','lookup')">
+            <div class="card-icon">🔍</div>
+            <span class="card-badge badge-intermediate" data-i18n="level_intermediate">Средний</span>
+            <h3 class="card-title" data-i18n="topic_lookup">Поиск и ссылки</h3>
+            <p class="card-desc" data-i18n="topic_lookup_desc">VLOOKUP, HLOOKUP, INDEX, MATCH, XLOOKUP — найди любые данные мгновенно</p>
+            <div class="card-footer">
+              <span class="card-meta">📚 6 <span data-i18n="lessons_count">уроков</span></span>
+              <button class="btn btn-sm btn-secondary" data-i18n="btn_study">Учиться</button>
+            </div>
+          </div>
+          <div class="card" onclick="navigate('lessons','text')">
+            <div class="card-icon">📝</div>
+            <span class="card-badge badge-beginner" data-i18n="level_beginner">Начальный</span>
+            <h3 class="card-title" data-i18n="topic_text">Текстовые функции</h3>
+            <p class="card-desc" data-i18n="topic_text_desc">CONCATENATE, LEFT, RIGHT, MID, LEN, TRIM — работай с текстом как профессионал</p>
+            <div class="card-footer">
+              <span class="card-meta">📚 5 <span data-i18n="lessons_count">уроков</span></span>
+              <button class="btn btn-sm btn-secondary" data-i18n="btn_study">Учиться</button>
+            </div>
+          </div>
+          <div class="card" onclick="navigate('lessons','date')">
+            <div class="card-icon">📅</div>
+            <span class="card-badge badge-intermediate" data-i18n="level_intermediate">Средний</span>
+            <h3 class="card-title" data-i18n="topic_date">Дата и время</h3>
+            <p class="card-desc" data-i18n="topic_date_desc">TODAY, NOW, DATE, YEAR, MONTH, DAY, DATEDIF — управляй датами и временем</p>
+            <div class="card-footer">
+              <span class="card-meta">📚 5 <span data-i18n="lessons_count">уроков</span></span>
+              <button class="btn btn-sm btn-secondary" data-i18n="btn_study">Учиться</button>
+            </div>
+          </div>
+          <div class="card" onclick="navigate('lessons','advanced')">
+            <div class="card-icon">⚡</div>
+            <span class="card-badge badge-advanced" data-i18n="level_advanced">Продвинутый</span>
+            <h3 class="card-title" data-i18n="topic_advanced">Продвинутые функции</h3>
+            <p class="card-desc" data-i18n="topic_advanced_desc">SUMIF, COUNTIF, PIVOT TABLES, ARRAY FORMULAS — стань мастером Excel</p>
+            <div class="card-footer">
+              <span class="card-meta">📚 6 <span data-i18n="lessons_count">уроков</span></span>
+              <button class="btn btn-sm btn-secondary" data-i18n="btn_study">Учиться</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LESSONS PAGE -->
+    <div class="page" id="page-lessons">
+      <div class="lesson-view">
+        <aside class="lesson-sidebar">
+          <div class="sidebar-title" data-i18n="sidebar_lessons">Уроки</div>
+          <ul class="lesson-list" id="lesson-list"></ul>
+        </aside>
+        <div class="lesson-content-panel">
+          <div id="lesson-content">
+            <div class="lesson-header">
+              <div class="lesson-category" id="lesson-cat">Основные функции</div>
+              <h2 class="lesson-title" id="lesson-title">Выберите урок</h2>
+            </div>
+            <div class="lesson-body" id="lesson-body">
+              <p data-i18n="select_lesson">Выберите урок из списка слева для начала обучения.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRACTICE PAGE -->
+    <div class="page" id="page-practice">
+      <div class="practice-area">
+        <div class="section-header" style="margin-bottom:28px;">
+          <h2 class="section-title"><span class="accent" data-i18n="practice_title">Практика</span></h2>
+          <p class="section-desc" data-i18n="practice_desc">Введи правильную формулу Excel и проверь себя</p>
+        </div>
+        <div id="exercises-container"></div>
+      </div>
+    </div>
+
+    <!-- TESTS PAGE -->
+    <div class="page" id="page-tests">
+      <div class="test-area">
+        <div id="test-start-screen">
+          <div class="section-header">
+            <h2 class="section-title"><span class="accent" data-i18n="tests_title">Тесты</span></h2>
+            <p class="section-desc" data-i18n="tests_desc">Проверь свои знания по функциям Excel</p>
+          </div>
+          <div class="cards-grid" style="margin-bottom:24px;">
+            <div class="card" onclick="startTest('basic')">
+              <div class="card-icon">🔢</div>
+              <h3 class="card-title" data-i18n="test_basic">Тест: Основные функции</h3>
+              <p class="card-desc" data-i18n="test_basic_desc">10 вопросов по SUM, AVERAGE, COUNT и другим базовым функциям</p>
+              <div class="card-footer">
+                <span class="card-meta">⏱ 10 <span data-i18n="questions">вопросов</span></span>
+                <button class="btn btn-sm btn-primary" data-i18n="btn_start_test">Начать</button>
+              </div>
+            </div>
+            <div class="card" onclick="startTest('logic')">
+              <div class="card-icon">🔀</div>
+              <h3 class="card-title" data-i18n="test_logic">Тест: Логические функции</h3>
+              <p class="card-desc" data-i18n="test_logic_desc">10 вопросов по IF, AND, OR, IFS и условным формулам</p>
+              <div class="card-footer">
+                <span class="card-meta">⏱ 10 <span data-i18n="questions">вопросов</span></span>
+                <button class="btn btn-sm btn-primary" data-i18n="btn_start_test">Начать</button>
+              </div>
+            </div>
+            <div class="card" onclick="startTest('mixed')">
+              <div class="card-icon">🎯</div>
+              <h3 class="card-title" data-i18n="test_mixed">Общий тест</h3>
+              <p class="card-desc" data-i18n="test_mixed_desc">15 вопросов по всем разделам курса</p>
+              <div class="card-footer">
+                <span class="card-meta">⏱ 15 <span data-i18n="questions">вопросов</span></span>
+                <button class="btn btn-sm btn-primary" data-i18n="btn_start_test">Начать</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="test-quiz-screen" style="display:none;">
+          <p class="test-progress-text" id="test-progress-text">Вопрос 1 из 10</p>
+          <div class="test-progress-bar">
+            <div class="test-progress-fill" id="test-progress-fill" style="width:10%"></div>
+          </div>
+          <div class="question-card" id="question-card"></div>
+          <div id="test-nav" style="text-align:center;"></div>
+        </div>
+        <div id="test-result-screen" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- AI TEACHER PAGE -->
+    <div class="page" id="page-ai">
+      <div class="ai-page">
+        <aside class="ai-sidebar">
+          <div class="ai-sidebar-title" data-i18n="topics_title">Темы вопросов</div>
+          <button class="topic-chip" onclick="askTopic('sum')" data-i18n="topic_chip_sum">Как работает SUM?</button>
+          <button class="topic-chip" onclick="askTopic('if')" data-i18n="topic_chip_if">Объясни функцию IF</button>
+          <button class="topic-chip" onclick="askTopic('vlookup')" data-i18n="topic_chip_vlookup">Что такое VLOOKUP?</button>
+          <button class="topic-chip" onclick="askTopic('count')" data-i18n="topic_chip_count">COUNT vs COUNTA</button>
+          <button class="topic-chip" onclick="askTopic('date')" data-i18n="topic_chip_date">Работа с датами</button>
+          <button class="topic-chip" onclick="askTopic('index')" data-i18n="topic_chip_index">INDEX + MATCH</button>
+          <button class="topic-chip" onclick="askTopic('concatenate')" data-i18n="topic_chip_concat">Объединение текста</button>
+          <button class="topic-chip" onclick="askTopic('pivot')" data-i18n="topic_chip_pivot">Сводные таблицы</button>
+        </aside>
+        <div class="ai-chat">
+          <div class="chat-header">
+            <div class="ai-avatar">🤖</div>
+            <div class="ai-info">
+              <h3 data-i18n="ai_name">ИИ-учитель Excel</h3>
+              <div class="ai-status" data-i18n="ai_online">Онлайн</div>
+            </div>
+          </div>
+          <div class="messages-area" id="messages-area">
+            <div class="message ai">
+              <div class="msg-avatar">🤖</div>
+              <div class="msg-bubble" id="welcome-msg" data-i18n="ai_welcome">
+                Привет! Я твой ИИ-учитель по Excel 👋<br><br>
+                Я помогу тебе разобраться с любой функцией Excel простым и понятным языком.
+                Задай мне вопрос или выбери тему слева!
+              </div>
+            </div>
+          </div>
+          <div class="quick-topics" id="quick-topics">
+            <button class="quick-chip" onclick="askTopic('sum')" data-i18n="quick_sum">SUM</button>
+            <button class="quick-chip" onclick="askTopic('if')" data-i18n="quick_if">IF</button>
+            <button class="quick-chip" onclick="askTopic('vlookup')" data-i18n="quick_vlookup">VLOOKUP</button>
+            <button class="quick-chip" onclick="askTopic('pivot')" data-i18n="quick_pivot">Сводные</button>
+            <button class="quick-chip" onclick="askTopic('date')" data-i18n="quick_date">Даты</button>
+          </div>
+          <div class="chat-input-area">
+            <div class="chat-input-row">
+              <textarea class="chat-input" id="chat-input" rows="1" data-i18n-placeholder="chat_placeholder" placeholder="Задай вопрос об Excel..."></textarea>
+              <button class="send-btn" onclick="sendMessage()" id="send-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav">
+    <button class="nav-btn" onclick="navigate('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span data-i18n="nav_home">Главная</span>
+    </button>
+    <button class="nav-btn" onclick="navigate('lessons')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+      <span data-i18n="nav_lessons">Уроки</span>
+    </button>
+    <button class="nav-btn" onclick="navigate('practice')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      <span data-i18n="nav_practice">Практика</span>
+    </button>
+    <button class="nav-btn" onclick="navigate('tests')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      <span data-i18n="nav_tests">Тесты</span>
+    </button>
+    <button class="nav-btn" onclick="navigate('ai')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <span data-i18n="nav_ai">ИИ</span>
+    </button>
+  </nav>
+
+  <!-- Author Signature -->
+  <div class="author-signature">
+    <div class="signature-dot"></div>
+    <div class="signature-text">made by <span>Eldar Gaifulin</span></div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

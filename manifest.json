@@ -1,0 +1,26 @@
+{
+  "name": "Study Excel",
+  "short_name": "StudyExcel",
+  "description": "Интерактивное обучение функциям Excel с ИИ-учителем на русском и кыргызском языках",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0a0f0a",
+  "theme_color": "#22c55e",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "productivity"],
+  "lang": "ru"
+}
